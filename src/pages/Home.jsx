@@ -66,67 +66,67 @@ function Beacon3D() {
   const current = useRef({ rx: 0, ry: 0 });
   const frameRef = useRef(null);
 
-  // useEffect(() => {
-  //   const el = wrapRef.current;
-  //   if (!el) return;
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
 
-  //   function onMove(e) {
-  //     const rect = el.getBoundingClientRect();
-  //     const cx = rect.left + rect.width / 2;
-  //     const cy = rect.top + rect.height / 2;
-  //     mouse.current = {
-  //       x: (e.clientX - cx) / (rect.width / 2),
-  //       y: (e.clientY - cy) / (rect.height / 2),
-  //     };
-  //   }
-  //   function onLeave() { mouse.current = { x: 0, y: 0 }; }
-  //   el.addEventListener("mousemove", onMove);
-  //   el.addEventListener("mouseleave", onLeave);
+    function onMove(e) {
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      mouse.current = {
+        x: (e.clientX - cx) / (rect.width / 2),
+        y: (e.clientY - cy) / (rect.height / 2),
+      };
+    }
+    function onLeave() { mouse.current = { x: 0, y: 0 }; }
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
 
-  //   function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
-  //   function animate() {
-  //     const targetRx = mouse.current.y * -18;
-  //     const targetRy = mouse.current.x * 22;
-  //     current.current.rx = lerp(current.current.rx, targetRx, 0.08);
-  //     current.current.ry = lerp(current.current.ry, targetRy, 0.08);
-  //     const { rx, ry } = current.current;
+    function animate() {
+      const targetRx = mouse.current.y * -18;
+      const targetRy = mouse.current.x * 22;
+      current.current.rx = lerp(current.current.rx, targetRx, 0.08);
+      current.current.ry = lerp(current.current.ry, targetRy, 0.08);
+      const { rx, ry } = current.current;
 
-  //     if (wrapRef.current) {
-  //       wrapRef.current.style.transform =
-  //         `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  //     }
-  //     /* parallax layers at different depths */
-  //     if (imgRef.current) {
-  //       imgRef.current.style.transform =
-  //         `translateX(${ry * 1.5}px) translateY(${rx * -1.5}px) translateZ(0px)`;
-  //     }
-  //     if (glowRef.current) {
-  //       glowRef.current.style.transform =
-  //         `translateX(${ry * 3}px) translateY(${rx * -3}px)`;
-  //     }
-  //     if (badge1.current) {
-  //       badge1.current.style.transform =
-  //         `translateX(${ry * 6}px) translateY(${rx * -4}px) translateZ(60px)`;
-  //     }
-  //     if (badge2.current) {
-  //       badge2.current.style.transform =
-  //         `translateX(${ry * 5}px) translateY(${rx * -5}px) translateZ(50px)`;
-  //     }
-  //     if (badge3.current) {
-  //       badge3.current.style.transform =
-  //         `translateX(${ry * 4}px) translateY(${rx * -3}px) translateZ(40px)`;
-  //     }
-  //     frameRef.current = requestAnimationFrame(animate);
-  //   }
-  //   frameRef.current = requestAnimationFrame(animate);
+      if (wrapRef.current) {
+        wrapRef.current.style.transform =
+          `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+      /* parallax layers at different depths */
+      if (imgRef.current) {
+        imgRef.current.style.transform =
+          `translateX(${ry * 1.5}px) translateY(${rx * -1.5}px) translateZ(0px)`;
+      }
+      if (glowRef.current) {
+        glowRef.current.style.transform =
+          `translateX(${ry * 3}px) translateY(${rx * -3}px)`;
+      }
+      if (badge1.current) {
+        badge1.current.style.transform =
+          `translateX(${ry * 6}px) translateY(${rx * -4}px) translateZ(60px)`;
+      }
+      if (badge2.current) {
+        badge2.current.style.transform =
+          `translateX(${ry * 5}px) translateY(${rx * -5}px) translateZ(50px)`;
+      }
+      if (badge3.current) {
+        badge3.current.style.transform =
+          `translateX(${ry * 4}px) translateY(${rx * -3}px) translateZ(40px)`;
+      }
+      frameRef.current = requestAnimationFrame(animate);
+    }
+    frameRef.current = requestAnimationFrame(animate);
 
-  //   return () => {
-  //     el.removeEventListener("mousemove", onMove);
-  //     el.removeEventListener("mouseleave", onLeave);
-  //     cancelAnimationFrame(frameRef.current);
-  //   };
-  // }, []);
+    return () => {
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+      cancelAnimationFrame(frameRef.current);
+    };
+  }, []);
 
   return (
     <div
@@ -267,7 +267,7 @@ export default function Home() {
 
       {/* ── Hero ───────────────────────────────────────────── */}
       <section ref={heroRef} className="bg-charcoal text-paper relative overflow-hidden min-h-[90vh] flex items-center">
-        <SplashCursor/>
+        {/* <SplashCursor/> */}
         {/* background video */}
         <video
           autoPlay
